@@ -234,7 +234,6 @@
 
 /* Elementos que solo existen en la píldora */
 .site-logo-mini,
-.nav-cta,
 .nav-toggle {
   display: none;
 }
@@ -275,13 +274,19 @@
 }
 
 .site-header.is-scrolled .site-logo-mini {
-  display: block;
+  /* Logo en texto (vectorial): siempre nítido, sin depender de una imagen reducida */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 2.9rem;
   height: 2.9rem;
   border-radius: 50%;
-  object-fit: cover;
-  /* El logo trae mucho margen amarillo: se recorta para que el texto llene el círculo */
-  object-view-box: inset(17%);
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-size: 0.78rem;
+  line-height: 0.95;
+  text-align: center;
+  letter-spacing: 0.02em;
 }
 
 .site-header.is-scrolled .nav-link.mt-5 {
@@ -290,22 +295,6 @@
   font-size: 1rem !important;
 }
 
-.site-header.is-scrolled .nav-cta {
-  display: block;
-  margin-left: 0.25rem;
-}
-
-.site-header.is-scrolled .nav-cta .nav-link {
-  background: var(--c-yellow);
-  color: var(--c-ink) !important;
-  padding: 0.55rem 1.15rem;
-  font-size: 0.95rem;
-}
-
-.site-header.is-scrolled .nav-cta .nav-link:hover {
-  background: var(--c-ink) !important;
-  color: #fff !important;
-}
 
 .nav-toggle-btn {
   border: 0;
@@ -349,10 +338,6 @@
     display: block;
     flex: 1 1 100%;
     text-align: center;
-  }
-
-  .site-header.is-scrolled.menu-open .nav-cta {
-    margin: 0.25rem 0 0.25rem;
   }
 }
 
