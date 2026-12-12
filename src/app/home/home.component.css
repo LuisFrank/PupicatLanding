@@ -28,7 +28,8 @@
   }
 
   .image_comprometidos { 
-    background-image: url('../../assets/images/comprometidos_1.png');
+    /* Velo oscuro: contraste del texto blanco sobre la foto */
+    background-image: linear-gradient(90deg, rgba(5, 51, 60, 0.62) 0%, rgba(5, 51, 60, 0.3) 55%, rgba(5, 51, 60, 0.08) 100%), url('../../assets/images/comprometidos_1.png');
     background-position: center center;
     background-size: cover;
     position: relative;
@@ -414,7 +415,7 @@
    donde la imagen original trae pintado su propio círculo */
 @media (max-width: 1199.98px) {
   #mision {
-    background-size: auto 122%;
+    background-size: 100% 100%, auto 122%;
     background-position: 60% bottom;
   }
 }
@@ -614,9 +615,18 @@
   transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
 
-.care-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lift);
+/* Hover solo con ratón: en pantallas táctiles el estado se quedaría "pegado" al tocar */
+@media (hover: hover) and (pointer: fine) {
+  .care-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .rounded-pill:hover,
+  .store-buttons .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(5, 51, 60, 0.18);
+  }
 }
 
 .care-card img {
@@ -651,15 +661,47 @@
 /* Botones: elevación suave al interactuar */
 .rounded-pill,
 .store-buttons .btn {
-  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s ease;
+  transition: transform 0.16s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s ease;
 }
 
-.rounded-pill:hover,
-.store-buttons .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(5, 51, 60, 0.18);
+/* Respuesta inmediata al pulsar */
+.rounded-pill:active,
+.store-buttons .btn:active,
+.nav-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.nav-toggle-btn {
+  min-height: 44px;
+  transition: transform 0.16s var(--ease-out);
+}
+
+@media (max-width: 767.98px) {
+  .site-header.is-scrolled.menu-open .nav-link.mt-5 {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 
 
   
+
+/* Tablet: el logo ocupa su propia fila arriba y los cuatro enlaces quedan en una línea */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .site-header:not(.is-scrolled) .site-logo-item {
+    order: -1 !important;
+    flex: 0 0 100%;
+  }
+
+  .site-header:not(.is-scrolled) .site-logo {
+    max-width: 230px;
+  }
+
+  .site-header:not(.is-scrolled) .nav-link.mt-5 {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem;
+  }
+}

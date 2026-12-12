@@ -2,6 +2,7 @@
 /* @font-face kit by Fonts2u (https://fonts2u.com) */ 
 @font-face {
     font-family:"Dunkin Sans";
+    font-display: swap;
     src:url("assets/fonts/Dunkin_Sans.eot") format("eot"),
     url("assets/fonts/Dunkin_Sans.woff") format("woff"),
     url("assets/fonts/Dunkin_Sans.ttf") format("truetype"),
@@ -12,6 +13,7 @@
 
 @font-face {
     font-family: 'Poppins Regular';
+    font-display: swap;
     font-style: normal;
     font-weight: normal;
     src:url('assets/fonts/Poppins-Regular.woff') format('woff'),
@@ -21,6 +23,7 @@
     
 @font-face {
 font-family: 'Poppins SemiBold';
+    font-display: swap;
 font-style: normal;
 font-weight: normal;
 src: url('assets/fonts/Poppins-SemiBold.woff') format('woff');
@@ -29,6 +32,7 @@ src: url('assets/fonts/Poppins-SemiBold.woff') format('woff');
 
 @font-face {
 font-family: 'Poppins Bold';
+    font-display: swap;
 font-style: normal;
 font-weight: normal;
 src: url('assets/fonts/Poppins-Bold.woff') format('woff');
@@ -229,8 +233,56 @@ html {
     transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
-.legal-bar__back:hover {
-    color: var(--c-ink);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(5, 51, 60, 0.18);
+@media (hover: hover) and (pointer: fine) {
+    .legal-bar__back:hover {
+        color: var(--c-ink);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(5, 51, 60, 0.18);
+    }
+}
+
+.legal-bar__back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.legal-bar__back:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================================================
+   Accesibilidad e interacción (Web Interface Guidelines / design engineering)
+   ========================================================================== */
+a,
+button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(5, 51, 60, 0.12);
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+/* Enlace para saltar al contenido: visible solo al enfocarlo con teclado */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    background: var(--c-ink);
+    color: #fff;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+    transform: none;
 }

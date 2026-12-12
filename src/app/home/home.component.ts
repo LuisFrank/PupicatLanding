@@ -22,6 +22,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       return;
     }
     this.setupReveal();
+    this.respectReducedMotion();
     this.setupActiveSection();
     this.lockHeroHeight();
     this.onScroll();
@@ -95,6 +96,25 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const height = header.offsetHeight;
     header.style.height = height + 'px';
     header.classList.add('is-scrolled');
+  }
+
+  /** Con movimiento reducido el carrusel no avanza solo; se navega con flechas y puntos. */
+  private respectReducedMotion(): void {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const carousel = this.host.nativeElement.querySelector('#myCarousel');
+    carousel?.removeAttribute('data-bs-ride');
+    carousel?.setAttribute('data-bs-interval', 'false');
+  }
+
+  /** Escape cierra el menú y devuelve el foco al botón. */
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.header?.classList.contains('menu-open')) {
+      this.closeMenu();
+      this.header.querySelector<HTMLButtonElement>('.nav-toggle-btn')?.focus();
+    }
   }
 
   /** Menú desplegable de la píldora en móvil. */
