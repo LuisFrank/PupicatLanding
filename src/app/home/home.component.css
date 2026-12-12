@@ -214,33 +214,38 @@
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: box-shadow 0.3s var(--ease-out);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  transition: box-shadow 0.3s var(--ease-out), background-color 0.3s ease;
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 6px 20px rgba(5, 51, 60, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 24px rgba(5, 51, 60, 0.10);
 }
 
+/* La imagen del logo trae esquinas blancas: "multiply" las funde con cualquier fondo */
 .site-logo {
   max-width: 60%;
+  mix-blend-mode: multiply;
   transition: max-width 0.3s var(--ease-out);
 }
 
 .site-header.is-scrolled .site-logo {
-  max-width: 34%;
+  max-width: 26%;
 }
 
 .site-header .nav-link {
   border-radius: 999px;
-  transition: background-color 0.2s ease, color 0.2s ease, margin 0.3s var(--ease-out);
+  transition: background-color 0.2s ease, color 0.2s ease, margin 0.3s var(--ease-out), font-size 0.3s var(--ease-out);
 }
 
 .site-header.is-scrolled .nav-link.mt-5 {
-  margin-top: 0.75rem !important;
-  margin-bottom: 0.5rem;
+  margin-top: 0.6rem !important;
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem !important;
+  padding: 0.35rem 0.9rem;
 }
 
 .site-header .nav-link.active {
@@ -318,7 +323,7 @@
   margin-top: -2px;
   overflow: visible !important;
   box-shadow: inset 0 12px 0 var(--c-pink);
-  padding-top: calc(var(--mw) + 3.5rem) !important;
+  padding-top: calc(var(--arc-h) + 3.5rem) !important;
   padding-bottom: clamp(5rem, 8vw, 7rem) !important;
 }
 
@@ -333,15 +338,51 @@
 
 /* El rosa de "Te cuidamos" baja sobre la foto y cubre el círculo que trae la imagen */
 #mision {
-  --mw: clamp(9rem, 18vw, 12rem);
+  --arc-h: clamp(5.5rem, 10vw, 8rem);
+  --arc-color: var(--c-pink);
 }
 
-/* Arco simétrico: baja suave y queda plano en el centro, donde se asienta la insignia */
-#mision::before {
+/* Arco simétrico: baja suave y queda plano en el centro, donde se asienta la insignia.
+   Se usa en Historia (blanco sobre fondo suave) y en Misión (rosa sobre la foto). */
+.arc-top {
+  position: relative;
+}
+
+.arc-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
   top: -8px;
-  height: calc(var(--mw) + 8px);
+  height: calc(var(--arc-h) + 8px);
+  background: var(--arc-color, #fff);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V38C1080 86 880 100 600 100C320 100 120 86 0 38Z'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V38C1080 86 880 100 600 100C320 100 120 86 0 38Z'/%3E%3C/svg%3E");
+}
+
+/* Imágenes con fondo blanco propio: se funden con el fondo de la sección */
+.blend-multiply {
+  mix-blend-mode: multiply;
+}
+
+/* Historia: fondo suave (tinte de la paleta) para que el paso desde el inicio se note */
+.section-tint {
+  background-color: #eefaf9;
+}
+
+#historia {
+  --arc-h: clamp(3.5rem, 6vw, 5rem);
+  --arc-color: #fff;
+  --ring: #fff;
+  --wave-bottom-color: #fff;
+  padding-top: calc(var(--arc-h) + 3.5rem);
+  padding-bottom: calc(var(--space-section) + 1.5rem);
 }
 
 #opinion {
@@ -349,22 +390,66 @@
   padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
 }
 
-/* Insignia "Nuestra Misión": montada justo sobre la línea de la onda, mitad rosa y mitad foto,
-   con un aro rosa que la "recorta" de la foto */
-.mission-tab {
+/* Insignias de sección ("La historia", "Nuestra Misión"): montadas justo sobre la línea del arco,
+   con un aro del color de arriba que las "recorta" del fondo */
+.section-badge {
   position: absolute;
-  top: var(--mw);
+  top: var(--arc-h);
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
   padding: 0.85rem clamp(1.8rem, 5vw, 3rem);
-  background: var(--c-mint);
   border-radius: 999px;
-  box-shadow: 0 0 0 0.6rem var(--c-pink);
+  box-shadow: 0 0 0 0.6rem var(--ring, var(--arc-color, #fff));
   font-size: clamp(1.2rem, 1rem + 0.9vw, 1.8rem);
   line-height: 1.15;
   text-align: center;
   white-space: nowrap;
+}
+
+.section-badge--ink {
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.mission-tab {
+  background: var(--c-mint);
+}
+
+/* Inicio: altura según el contenido; el carrusel mantiene siempre la misma altura */
+.hero {
+  padding-bottom: clamp(1rem, 3vw, 2.5rem);
+}
+
+#myCarousel {
+  width: 100%;
+}
+
+#myCarousel .carousel-item.active,
+#myCarousel .carousel-item-next,
+#myCarousel .carousel-item-prev {
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  #myCarousel .carousel-item.active,
+  #myCarousel .carousel-item-next,
+  #myCarousel .carousel-item-prev {
+    min-height: var(--hero-h, 0);
+  }
+}
+
+#myCarousel .carousel-item > * {
+  width: 100%;
+}
+
+.hero-banner img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  max-height: calc(var(--hero-h, 520px) - 2rem);
+  object-fit: cover;
 }
 
 .mission-copy {

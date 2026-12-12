@@ -23,7 +23,26 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
     this.setupReveal();
     this.setupActiveSection();
+    this.lockHeroHeight();
     this.onScroll();
+  }
+
+  /** Mantiene el carrusel inicial siempre a la altura de su primera diapositiva. */
+  @HostListener('window:resize')
+  lockHeroHeight(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+    const carousel = this.host.nativeElement.querySelector<HTMLElement>('#myCarousel');
+    const first = carousel?.querySelector<HTMLElement>('.carousel-item:first-child');
+    if (!carousel || !first || !first.classList.contains('active')) {
+      return;
+    }
+    carousel.style.setProperty('--hero-h', '0px');
+    const height = first.offsetHeight;
+    if (height > 0) {
+      carousel.style.setProperty('--hero-h', height + 'px');
+    }
   }
 
   ngOnDestroy(): void {
