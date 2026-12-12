@@ -561,24 +561,27 @@
 }
 
 /* Carrusel de banners: sección propia, como tarjeta con aire alrededor */
-#carouselExample {
-  padding: clamp(1.5rem, 4vw, 3rem) var(--space-gutter) clamp(2.5rem, 6vw, 4.5rem);
+/* Franja de aviso entre secciones (MarcasPet): ancho completo, baja y recortada */
+.promo-strip {
+  padding: clamp(1.5rem, 4vw, 3rem) var(--space-gutter) clamp(2rem, 5vw, 3.5rem);
 }
 
-#carouselExample .carousel-inner {
+.promo-strip img {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
 }
 
-#carouselExample .carousel-control-prev,
-#carouselExample .carousel-control-next {
-  width: auto;
-  padding: 0 calc(var(--space-gutter) + 0.5rem);
-  opacity: 1;
+.hero-banner a {
+  display: block;
 }
 
-#carouselExample .carousel-control-prev-icon,
-#carouselExample .carousel-control-next-icon {
+/* Flechas del carrusel inicial: círculos blancos sobre los banners */
+#myCarousel .carousel-control-prev-icon,
+#myCarousel .carousel-control-next-icon {
   width: 2.5rem;
   height: 2.5rem;
   background-color: rgba(255, 255, 255, 0.92);
@@ -587,12 +590,6 @@
   background-repeat: no-repeat;
   border-radius: 50%;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.2s var(--ease-out);
-}
-
-#carouselExample .carousel-control-prev:hover .carousel-control-prev-icon,
-#carouselExample .carousel-control-next:hover .carousel-control-next-icon {
-  transform: scale(1.1);
 }
 
 /* Opinión: la foto es una tarjeta, no un bloque pegado al borde */
