@@ -308,6 +308,7 @@
 
 #tecuidamos {
   --wave-top-color: #fff;
+  padding-bottom: clamp(0.5rem, 1.5vw, 1.5rem);
 }
 
 #mision {
@@ -315,7 +316,9 @@
   --wave-bottom-color: var(--c-mint);
   background-position: center bottom;
   margin-top: -2px;
-  padding-top: clamp(9.5rem, 22vw, 13rem) !important;
+  overflow: visible !important;
+  box-shadow: inset 0 12px 0 var(--c-pink);
+  padding-top: calc(var(--mw) + 3.5rem) !important;
   padding-bottom: clamp(5rem, 8vw, 7rem) !important;
 }
 
@@ -330,12 +333,15 @@
 
 /* El rosa de "Te cuidamos" baja sobre la foto y cubre el círculo que trae la imagen */
 #mision {
-  --mw: clamp(8.5rem, 18vw, 11rem);
+  --mw: clamp(9rem, 18vw, 12rem);
 }
 
+/* Arco simétrico: baja suave y queda plano en el centro, donde se asienta la insignia */
 #mision::before {
   top: -8px;
   height: calc(var(--mw) + 8px);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V38C1080 86 880 100 600 100C320 100 120 86 0 38Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V38C1080 86 880 100 600 100C320 100 120 86 0 38Z'/%3E%3C/svg%3E");
 }
 
 #opinion {
@@ -347,7 +353,7 @@
    con un aro rosa que la "recorta" de la foto */
 .mission-tab {
   position: absolute;
-  top: calc(var(--mw) * 0.5);
+  top: var(--mw);
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
