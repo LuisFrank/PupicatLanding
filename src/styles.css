@@ -87,9 +87,66 @@ background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.
     --shadow-lift: 0 16px 40px rgba(5, 51, 60, 0.16);
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 
+    /* Escala tipográfica (razón ~1.25): display > título > subtítulo > lead > cuerpo */
     --fs-display: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
-    --fs-title: clamp(1.75rem, 1.1rem + 2vw, 2.75rem);
-    --fs-lead: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+    --fs-title: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
+    --fs-sub: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    --fs-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+    --fs-body: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+}
+
+/* Cada peso es un archivo distinto: font-weight queda en normal para que el navegador
+   no "invente" negritas sobre fuentes que ya son gruesas. */
+body {
+    font-family: 'Poppins Regular', system-ui, sans-serif;
+    font-weight: 400;
+}
+
+.font-title,
+.font-title-small,
+.featurette-heading {
+    font-weight: 400 !important;
+    letter-spacing: 0.01em;
+}
+
+.t-body {
+    font-family: 'Poppins Regular', sans-serif;
+    font-weight: 400;
+    font-size: var(--fs-body);
+    line-height: 1.65;
+}
+
+.t-lead {
+    font-family: 'Poppins SemiBold', sans-serif;
+    font-weight: 400;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+}
+
+.t-lead-reg {
+    font-family: 'Poppins Regular', sans-serif;
+    font-weight: 400;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+}
+
+.t-sub {
+    font-family: 'Poppins Bold', sans-serif;
+    font-weight: 400;
+    font-size: var(--fs-sub);
+    line-height: 1.3;
+}
+
+.t-btn,
+.btn {
+    font-family: 'Poppins SemiBold', sans-serif;
+    font-weight: 400;
+}
+
+footer h5 {
+    font-family: 'Poppins SemiBold', sans-serif;
+    font-weight: 400;
+    font-size: 1.05rem;
 }
 
 html {

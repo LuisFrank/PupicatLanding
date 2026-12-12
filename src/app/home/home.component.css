@@ -223,6 +223,7 @@
 }
 
 .site-header .nav-link {
+  font-size: 1.1rem !important;
   border-radius: 999px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -483,7 +484,7 @@
   padding: 0.85rem clamp(1.8rem, 5vw, 3rem);
   border-radius: 999px;
   box-shadow: 0 0 0 0.6rem var(--ring, var(--arc-color, #fff));
-  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.8rem);
+  font-size: var(--fs-sub);
   line-height: 1.15;
   text-align: center;
   white-space: nowrap;
@@ -564,7 +565,13 @@
   display: block;
 }
 
-/* Flechas del carrusel inicial: círculos blancos sobre los banners */
+/* Flechas del carrusel inicial: círculos blancos sobre los banners, pegadas al borde */
+#myCarousel .carousel-control-prev,
+#myCarousel .carousel-control-next {
+  width: 3rem;
+  opacity: 1;
+}
+
 #myCarousel .carousel-control-prev-icon,
 #myCarousel .carousel-control-next-icon {
   width: 2.5rem;
@@ -636,7 +643,8 @@
 }
 
 .font-title-small,
-.bg-color-beta h1 {
+.bg-color-beta h1,
+.bg-color-beta h2 {
   font-size: var(--fs-title);
 }
 
