@@ -93,12 +93,29 @@ strong {
   text-decoration: none;
 }
 
+/* Techo sobre el logo: la casa a la que se regresa */
+.faq-pill__logo {
+  position: relative;
+}
+
+.faq-pill__logo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.65rem;
+  width: 3.6rem;
+  height: 1.25rem;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 20'%3E%3Cpath d='M3 17L29 3L55 17' fill='none' stroke='%2305333c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
 /* Introducción: sección menta con arco blanco e insignia, como "La historia" */
 .faq-intro {
   --arc-h: clamp(3.5rem, 6vw, 5rem);
   position: relative;
   margin-top: 1rem;
-  padding: calc(var(--arc-h) + 3.5rem) 1.25rem calc(var(--space-section) + 2rem);
+  padding: calc(var(--arc-h) + 3.5rem) 1.25rem 1.5rem;
   background: #eefaf9;
   text-align: center;
 }
@@ -159,11 +176,34 @@ strong {
   line-height: 1.15;
 }
 
+/* Consejo: cupón con cinta y línea de recorte */
 .faq-tip {
-  margin: 0 0 2.5rem;
-  padding: 0.9rem 1.25rem;
-  border-radius: var(--radius-md);
-  background: rgba(255, 170, 194, 0.28);
+  position: relative;
+  margin: 1.75rem 0 2.5rem;
+  padding: 1.75rem 1.75rem 1.5rem;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: var(--shadow-lift);
+}
+
+.faq-tip::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.5rem;
+  background: rgba(255, 180, 1, 0.82);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.faq-tip::after {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  border: 2px dashed var(--c-ink);
+  border-radius: 4px;
+  pointer-events: none;
 }
 
 /* Preguntas: tarjetas blancas */
@@ -175,7 +215,7 @@ strong {
 .faq-card {
   margin-bottom: 0.9rem;
   border: 0;
-  border-radius: var(--radius-lg) !important;
+  border-radius: var(--radius-md) !important;
   overflow: hidden;
   background: #fff;
   box-shadow: var(--shadow-soft);
@@ -247,7 +287,9 @@ strong {
 }
 
 .accordion-body {
-  padding: 0 1.25rem 1.25rem 4.4rem;
+  margin: 0 1.25rem;
+  padding: 1rem 0 1.25rem 3.15rem;
+  border-top: 2px dashed var(--c-ink);
 }
 
 .accordion-body p:last-child {
@@ -278,6 +320,10 @@ strong {
   border-radius: var(--radius-md);
 }
 
+.faq-case {
+  border: 2px dashed var(--c-ink);
+}
+
 .faq-case--yellow { background: rgba(255, 180, 1, 0.14); }
 .faq-case--pink { background: rgba(255, 170, 194, 0.28); }
 
@@ -288,6 +334,82 @@ strong {
 .accordion-body .row {
   --bs-gutter-x: 0.9rem;
   margin-bottom: 0.9rem;
+}
+
+/* Punto de partida */
+.faq-pin {
+  display: block;
+  width: 9rem;
+  margin: 0 auto 1.5rem;
+  overflow: visible;
+}
+
+.faq-pin__body {
+  fill: var(--c-yellow);
+}
+
+.faq-pin__cut,
+.faq-pin__ping {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.faq-pin__cut {
+  stroke-dasharray: 8 7;
+}
+
+.faq-pin__ping {
+  transform-origin: 110px 296px;
+  animation: faq-ping 2.6s var(--ease-out) infinite;
+}
+
+@keyframes faq-ping {
+  from { transform: scale(0.3); opacity: 0.7; }
+  to   { transform: scale(1.4); opacity: 0; }
+}
+
+/* El camino: tramo punteado con huellas hacia la casa */
+.faq-trail {
+  position: relative;
+  width: 0;
+  height: 7rem;
+  margin: 2rem auto 0;
+  border-left: 3px dashed var(--c-ink);
+}
+
+.faq-trail i {
+  position: absolute;
+  font-size: 1.25rem;
+  transform: rotate(180deg);
+}
+
+.faq-trail i:nth-child(1) { top: 0.5rem; left: 0.8rem; }
+.faq-trail i:nth-child(2) { top: 2.75rem; right: 0.95rem; }
+.faq-trail i:nth-child(3) { top: 5rem; left: 0.8rem; }
+
+/* La llegada: un punto al final del camino */
+.faq-goal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--c-ink);
+  font-size: 1.25rem;
+  outline: 2px dashed var(--c-ink);
+  outline-offset: 0.45rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-pin__ping {
+    animation: none;
+    opacity: 0.35;
+  }
 }
 
 /* Cierre rosa con onda, como "Cuidamos de ti" */
@@ -304,6 +426,16 @@ strong {
   background: #eefaf9;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V55C1000 10 800 95 600 52C400 10 200 95 0 45Z'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V55C1000 10 800 95 600 52C400 10 200 95 0 45Z'/%3E%3C/svg%3E");
+}
+
+.faq-contact::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(clamp(40px, 6vw, 84px) * 0.4);
+  height: calc(var(--space-section) + 1rem - clamp(40px, 6vw, 84px) * 0.4 - 0.6rem);
+  border-left: 3px dashed var(--c-ink);
+  transform: translateX(-50%);
 }
 
 .faq-actions {
@@ -367,7 +499,7 @@ strong {
   }
 
   .accordion-body {
-    padding-left: 1.25rem;
+    padding-left: 0;
   }
 }
 

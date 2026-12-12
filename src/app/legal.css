@@ -1,0 +1,570 @@
+/* Páginas legales (Términos y Privacidad): los mismos recursos del landing y de Faqs */
+
+.legal-page {
+  font-family: 'Poppins Regular', sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--c-ink);
+}
+
+p {
+  margin: 0 0 0.9rem;
+}
+
+strong {
+  font-family: 'Poppins SemiBold', sans-serif;
+  font-weight: 400;
+}
+
+/* Cabecera y píldora con techo, igual que en Faqs */
+.legal-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.legal-logo img {
+  display: block;
+  width: clamp(150px, 18vw, 220px);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.legal-back,
+.legal-pill__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--c-mint);
+  color: var(--c-ink);
+  font-family: 'Poppins SemiBold', sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.legal-back {
+  position: absolute;
+  top: 1.25rem;
+  right: var(--space-gutter);
+}
+
+.legal-pill {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(5, 51, 60, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -14px);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out), visibility 0.25s;
+}
+
+.legal-pill.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.legal-pill__logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-size: 0.78rem;
+  line-height: 0.95;
+  text-align: center;
+  text-decoration: none;
+}
+
+.legal-pill__logo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.65rem;
+  width: 3.6rem;
+  height: 1.25rem;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 20'%3E%3Cpath d='M3 17L29 3L55 17' fill='none' stroke='%2305333c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Introducción: menta con arco blanco */
+.legal-intro {
+  --arc-h: clamp(3.5rem, 6vw, 5rem);
+  position: relative;
+  margin-top: 1rem;
+  padding: calc(var(--arc-h) + 1.5rem) 1.25rem 1.5rem;
+  background: #eefaf9;
+}
+
+.legal-intro::before,
+.legal-arrival::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.legal-intro::before {
+  top: -8px;
+  height: calc(var(--arc-h) + 8px);
+  background: #fff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V38C1080 86 880 100 600 100C320 100 120 86 0 38Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V38C1080 86 880 100 600 100C320 100 120 86 0 38Z'/%3E%3C/svg%3E");
+}
+
+/* Insignia sobre el arco, como en Faqs; admite dos líneas */
+.legal-badge {
+  position: absolute;
+  top: var(--arc-h);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: min(34rem, calc(100% - 3rem));
+  margin: 0;
+  padding: 0.85rem clamp(1.5rem, 5vw, 3rem);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: #fff;
+  box-shadow: 0 0 0 0.6rem #fff;
+  font-size: var(--fs-sub);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.legal-sub {
+  max-width: 34rem;
+  margin: 1.5rem auto 0;
+  text-align: center;
+}
+
+.legal-column {
+  max-width: 760px;
+  margin: 2.5rem auto 0;
+}
+
+/* Punto de partida */
+.legal-pin {
+  display: block;
+  width: 9rem;
+  margin: 0 auto 1.5rem;
+  overflow: visible;
+}
+
+.legal-pin__body {
+  fill: var(--c-yellow);
+}
+
+.legal-pin__cut,
+.legal-pin__ping {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.legal-pin__cut {
+  stroke-dasharray: 8 7;
+}
+
+.legal-pin__ping {
+  transform-origin: 110px 296px;
+  animation: legal-ping 2.6s var(--ease-out) infinite;
+}
+
+@keyframes legal-ping {
+  from { transform: scale(0.3); opacity: 0.7; }
+  to   { transform: scale(1.4); opacity: 0; }
+}
+
+h2, h3, h4 {
+  font-weight: 400;
+}
+
+/* Nivel 1: título de página y de cierre */
+.legal-heading {
+  margin: 0 0 1rem;
+  font-size: var(--fs-title);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.legal-lead {
+  max-width: 68ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Consejo: cupón con cinta y línea de recorte */
+.legal-tip {
+  position: relative;
+  margin: 1.75rem 0;
+  padding: 1.75rem 1.75rem 1.5rem;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: var(--shadow-lift);
+}
+
+.legal-tip::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.5rem;
+  background: rgba(255, 180, 1, 0.82);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.legal-tip::after {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  border: 2px dashed var(--c-ink);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.accordion {
+  margin-top: 2.5rem;
+}
+/* Secciones: tarjetas blancas con línea de recorte */
+.accordion {
+  --bs-accordion-bg: #fff;
+}
+
+.legal-card {
+  margin-bottom: 0.9rem;
+  border: 0;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.accordion-header {
+  margin: 0;
+  font-size: inherit;
+}
+
+.accordion-button,
+.accordion-button:not(.collapsed) {
+  gap: 0.9rem;
+  min-height: 64px;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  color: var(--c-ink);
+  font-family: 'Poppins SemiBold', sans-serif;
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+.accordion-button:focus-visible {
+  outline: 3px solid var(--c-ink);
+  outline-offset: -6px;
+}
+
+.accordion-button::after,
+.accordion-button:not(.collapsed)::after {
+  content: "+";
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+  background-image: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  transform: rotate(0);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.accordion-button:not(.collapsed)::after {
+  transform: rotate(45deg);
+}
+
+.legal-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--c-yellow);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+.accordion-body {
+  margin: 0 1.25rem;
+  padding: 1.25rem 0;
+  border-top: 2px dashed var(--c-ink);
+}
+
+.accordion-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Nivel 3: apartados dentro de una sección; nivel 4: fichas */
+.accordion-body h3 {
+  font-family: 'Poppins SemiBold', sans-serif;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+}
+
+.accordion-body h4 {
+  font-family: 'Poppins SemiBold', sans-serif;
+  font-size: var(--fs-body);
+}
+
+.accordion-body p,
+.accordion-body li,
+.accordion-body .alert {
+  max-width: 68ch;
+}
+
+/* Avisos y fichas: fondos suaves, sin bordes */
+.alert {
+  max-width: 100% !important;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--c-ink);
+}
+
+.alert-info,
+.alert-danger {
+  background: rgba(255, 170, 194, 0.24);
+}
+
+.alert-warning,
+.alert-success {
+  background: rgba(255, 180, 1, 0.16);
+}
+
+.accordion-body .card {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: #eefaf9;
+  color: var(--c-ink);
+}
+
+.accordion-body .card.legal-yellow { background: rgba(255, 180, 1, 0.16); }
+.accordion-body .card.legal-pink { background: rgba(255, 170, 194, 0.28); }
+
+.accordion-body .card-header {
+  padding: 1rem 1.15rem 0;
+  border: 0;
+  background: transparent;
+}
+
+.accordion-body .card-body {
+  padding: 0.6rem 1.15rem 1rem;
+}
+
+.accordion-body .card-body > :last-child {
+  margin-bottom: 0;
+}
+
+.legal-list {
+  margin: 0 0 0.9rem;
+  padding-left: 1.1rem;
+}
+
+.legal-list li {
+  padding: 0.2rem 0;
+}
+
+.legal-list li::marker {
+  color: var(--c-yellow);
+}
+/* El camino: huellas hacia el contacto */
+.legal-trail {
+  position: relative;
+  width: 0;
+  height: 7rem;
+  margin: 2rem auto 0;
+  border-left: 3px dashed var(--c-ink);
+}
+
+.legal-trail i {
+  position: absolute;
+  font-size: 1.25rem;
+  transform: rotate(180deg);
+}
+
+.legal-trail i:nth-child(1) { top: 0.5rem; left: 0.8rem; }
+.legal-trail i:nth-child(2) { top: 2.75rem; right: 0.95rem; }
+.legal-trail i:nth-child(3) { top: 5rem; left: 0.8rem; }
+
+/* La llegada: cierre rosa con onda y corazón */
+.legal-arrival {
+  position: relative;
+  padding: calc(var(--space-section) + 1rem) 1.25rem var(--space-section);
+  background: var(--c-pink);
+  text-align: center;
+}
+
+.legal-arrival::before {
+  top: -1px;
+  height: clamp(40px, 6vw, 84px);
+  background: #eefaf9;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V55C1000 10 800 95 600 52C400 10 200 95 0 45Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V55C1000 10 800 95 600 52C400 10 200 95 0 45Z'/%3E%3C/svg%3E");
+}
+
+.legal-arrival::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(clamp(40px, 6vw, 84px) * 0.4);
+  height: calc(var(--space-section) + 1rem - clamp(40px, 6vw, 84px) * 0.4 - 0.6rem);
+  border-left: 3px dashed var(--c-ink);
+  transform: translateX(-50%);
+}
+
+.legal-goal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1.25rem;
+  outline: 2px dashed var(--c-ink);
+  outline-offset: 0.45rem;
+}
+
+/* Contacto: píldoras, como en Faqs */
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.legal-action {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.legal-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: #fff;
+  transition: transform 0.16s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.legal-home:active {
+  transform: scale(0.97);
+}
+
+.legal-date {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.legal-action:hover {
+    color: var(--c-ink);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .legal-home:hover {
+    background: var(--c-ink);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+@media (max-width: 767.98px) {
+  .legal-header {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .legal-back {
+    position: static;
+    margin-top: 0.5rem;
+  }
+
+  .legal-badge {
+    font-size: 1.2rem;
+    border-radius: 2rem;
+    width: calc(100% - 3rem);
+  }
+
+  .legal-heading {
+    font-size: 1.75rem;
+  }
+
+  .legal-sub {
+    margin-top: 2rem;
+  }
+
+  .accordion-body {
+    margin: 0 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-pin__ping {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+@media print {
+  .legal-pill { display: none; }
+  .accordion-collapse { display: block !important; }
+}

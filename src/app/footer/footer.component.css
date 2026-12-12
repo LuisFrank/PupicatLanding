@@ -1,0 +1,149 @@
+/* Footer: el talón del boleto. Perforación punteada entre la marca y los enlaces */
+.stub {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  background: var(--c-ink);
+  color: #fff;
+  font-family: 'Poppins Regular', sans-serif;
+  font-size: 0.95rem;
+}
+
+/* Onda superior: se monta sobre la sección anterior, sea del color que sea */
+.stub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(28px, 4vw, 56px);
+  background: var(--c-ink);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 55C200 90 400 20 600 52C800 85 1000 20 1200 45V100H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 55C200 90 400 20 600 52C800 85 1000 20 1200 45V100H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+.stub__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 3rem clamp(1.25rem, 4vw, 3rem);
+}
+
+.stub__logo {
+  display: block;
+  width: 8rem;
+}
+
+/* lighten funde el fondo del PNG con el del footer */
+.stub__logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: lighten;
+}
+
+.stub__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stub__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+.stub__social svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem clamp(2rem, 8vw, 6rem);
+  padding: 3rem clamp(1.25rem, 4vw, 3rem);
+  border-left: 2px dashed var(--c-mint);
+}
+
+.stub__links h2 {
+  margin: 0 0 0.5rem;
+  color: var(--c-mint);
+  font-family: 'Poppins SemiBold', sans-serif;
+  font-size: var(--fs-body);
+  font-weight: 400;
+}
+
+.stub__links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stub__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+}
+
+.stub__legal {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem clamp(1.25rem, 4vw, 3rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.85rem;
+}
+
+.stub a:focus-visible {
+  outline: 3px solid var(--c-mint);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stub__links a:hover {
+    color: var(--c-mint);
+    text-decoration: underline;
+  }
+
+  .stub__social a:hover {
+    border-color: var(--c-mint);
+    background: var(--c-mint);
+    color: var(--c-ink);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .stub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stub__brand {
+    padding-bottom: 2rem;
+  }
+
+  .stub__links {
+    padding-top: 2rem;
+    border-left: 0;
+    border-top: 2px dashed var(--c-mint);
+  }
+
+  /* Deja libre el botón flotante de WhatsApp */
+  .stub__legal {
+    padding-bottom: 5.5rem;
+  }
+}

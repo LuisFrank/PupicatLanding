@@ -6,10 +6,30 @@ import { FooterComponent } from './footer/footer.component'; // Importa el compo
 import { ComplaintsBookComponent } from './complaints-book/complaints-book.component';
 import { TermsConditionsComponent } from './terms-conditions/terms-conditions.component';
 export const routes: Routes = [
-  { path: 'Privacy-Policies', component: PrivacyPoliciesComponent },
-  { path: 'Faqs', component: FaqsComponent }, // Agrega la ruta para FAQs
+  {
+    path: 'Privacy-Policies',
+    component: PrivacyPoliciesComponent,
+    title: 'Política de privacidad | Pupicat',
+    data: { description: 'Protegemos tu privacidad y datos personales con los más altos estándares de seguridad.' }
+  },
+  {
+    path: 'Faqs', // Ruta para FAQs
+    component: FaqsComponent,
+    title: 'Preguntas frecuentes | Pupicat',
+    data: { description: 'Encuentra respuestas a las preguntas más comunes sobre nuestra plataforma.' }
+  },
   { path: 'Footer', component: FooterComponent }, // Agrega la ruta para Footer
-  { path: 'Complaints-Book', component: ComplaintsBookComponent },
-  { path: 'terms-conditions', component: TermsConditionsComponent },
-  { path: '', component: HomeComponent },
+  { path: 'Complaints-Book', component: ComplaintsBookComponent, title: 'Libro de reclamaciones | Pupicat' },
+  {
+    path: 'terms-conditions',
+    component: TermsConditionsComponent,
+    title: 'Términos y condiciones | Pupicat',
+    data: { description: 'Términos y condiciones de uso de la app Pupicat.' }
+  },
+  {
+    path: '',
+    component: HomeComponent,
+    title: 'Pupicat | Encuentra a tu mascota perdida',
+    data: { description: 'Encuentra a tu mascota perdida. ¡En pupicat cada minuto cuenta! Descarga nuestra app y comienza a buscarla.' }
+  },
 ];

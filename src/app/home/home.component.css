@@ -224,6 +224,10 @@
 }
 
 .site-header .nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font-size: 1.1rem !important;
   border-radius: 999px;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -289,6 +293,23 @@
   line-height: 0.95;
   text-align: center;
   letter-spacing: 0.02em;
+}
+
+/* Techo sobre el logo: la casa a la que se regresa */
+.site-header.is-scrolled .site-logo-mini {
+  position: relative;
+}
+
+.site-header.is-scrolled .site-logo-mini::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.65rem;
+  width: 3.6rem;
+  height: 1.25rem;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 20'%3E%3Cpath d='M3 17L29 3L55 17' fill='none' stroke='%2305333c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 .site-header.is-scrolled .nav-link.mt-5 {

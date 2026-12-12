@@ -6,11 +6,13 @@ import { isPlatformBrowser } from '@angular/common';
   standalone: true,
   imports: [],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrls: ['./home.component.css', './home.v2.css', './home.carteles.css']
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
   private revealObserver?: IntersectionObserver;
   private sectionObserver?: IntersectionObserver;
+  private routeObserver?: ResizeObserver;
+  private routeSegments: { from: number; to: number }[] = [];
   private readonly isBrowser: boolean;
 
   constructor(private host: ElementRef<HTMLElement>, @Inject(PLATFORM_ID) platformId: object) {
@@ -25,6 +27,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.respectReducedMotion();
     this.setupActiveSection();
     this.lockHeroHeight();
+    this.setupRoute();
     this.onScroll();
   }
 
@@ -49,6 +52,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.revealObserver?.disconnect();
     this.sectionObserver?.disconnect();
+    this.routeObserver?.disconnect();
   }
 
   private get header(): HTMLElement | null {
@@ -68,6 +72,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     if (!header) {
       return;
     }
+    this.drawRoute();
     const y = window.scrollY;
     const floating = header.classList.contains('is-scrolled');
     if (!floating && y > 140) {
@@ -106,6 +111,33 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const carousel = this.host.nativeElement.querySelector('#myCarousel');
     carousel?.removeAttribute('data-bs-ride');
     carousel?.setAttribute('data-bs-interval', 'false');
+    this.paintPause(true);
+  }
+
+  /** Botón de pausa del carrusel: detiene o reanuda el avance automático. */
+  toggleCarousel(event: Event): void {
+    const element = this.host.nativeElement.querySelector<HTMLElement>('#myCarousel');
+    const Carousel = (window as any).bootstrap?.Carousel;
+    if (!element || !Carousel) {
+      return;
+    }
+    const paused = (event.currentTarget as HTMLElement).dataset['paused'] === 'true';
+    const current = Carousel.getInstance(element);
+    current?.pause();
+    current?.dispose();
+    new Carousel(element, paused ? { interval: 5000, ride: 'carousel' } : { interval: false, ride: false });
+    this.paintPause(!paused);
+  }
+
+  private paintPause(paused: boolean): void {
+    const button = this.host.nativeElement.querySelector<HTMLElement>('.hero-pause');
+    if (!button) {
+      return;
+    }
+    button.dataset['paused'] = String(paused);
+    button.setAttribute('aria-label', paused ? 'Reanudar carrusel' : 'Pausar carrusel');
+    button.querySelector('i')?.classList.toggle('fa-pause', !paused);
+    button.querySelector('i')?.classList.toggle('fa-play', paused);
   }
 
   /** Escape cierra el menú y devuelve el foco al botón. */
@@ -169,8 +201,110 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  /** Marca en el menú la sección que se está leyendo. */
-  private setupActiveSection(): void {
+  /** Vuelve a trazar el camino cuando cambia el tamaño de sus secciones. */
+  private setupRoute(): void {
+    const route = this.host.nativeElement.querySelector<HTMLElement>('.route');
+    if (!route || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+    this.routeObserver = new ResizeObserver(() => this.layoutRoute(route));
+    this.routeObserver.observe(route);
+  }
+
+  /**
+   * Primer tramo: de la punta del pin de Misión a la foto de Opinión.
+   * Segundo tramo: de "¡Te escuchamos!" a la puerta de la casa, por el hueco entre columnas.
+   */
+  private layoutRoute(route: HTMLElement): void {
+    const mission = route.querySelector<HTMLElement>('.route-home');
+    const photo = route.querySelector<HTMLElement>('#opinion .coupon-photo');
+    const start = route.querySelector<HTMLElement>('.route-start');
+    const copy = route.querySelector<HTMLElement>('.join-copy');
+    const house = route.querySelector<HTMLElement>('.house');
+    if (!mission || !photo || !start || !copy || !house) {
+      return;
+    }
+    // offsetTop/Left ignoran las transformaciones de las animaciones de entrada
+    const box = (el: HTMLElement) => {
+      let x = 0;
+      let y = 0;
+      for (let node: HTMLElement | null = el; node && node !== route; node = node.offsetParent as HTMLElement | null) {
+        x += node.offsetLeft;
+        y += node.offsetTop;
+      }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    const m = box(mission);
+    const p = box(photo);
+    const a = box(start);
+    const text = box(copy);
+    const home = box(house);
+    const sx = a.x + a.w / 2;
+    const sy = a.y + a.h;
+    const gap = (text.x + text.w + home.x) / 2;
+    const turn = home.y + home.h * 0.3;
+    const dx = home.x + home.w / 2;
+    const dy = home.y + home.h;
+    const mx = m.x + m.w / 2;
+    const my = m.y + m.h;
+    const px = p.x + p.w / 2;
+    const py = p.y;
+    const paths = [
+      `M ${mx} ${my} C ${mx} ${my + 120}, ${px} ${py - 140}, ${px} ${py}`,
+      `M ${sx} ${sy} C ${sx} ${sy + 150}, ${gap} ${turn - 180}, ${gap} ${turn} ` +
+        `L ${gap} ${dy - 40} C ${gap} ${dy + 90}, ${dx} ${dy + 100}, ${dx} ${dy}`
+    ];
+    for (const selector of ['.route-line', '.route-reveal']) {
+      route.querySelectorAll(selector).forEach((el, i) => el.setAttribute('d', paths[i]));
+    }
+    this.routeSegments = [{ from: my, to: py }, { from: sy, to: dy }];
+    this.placePaws(route);
+    this.drawRoute();
+  }
+
+  /** Reparte las huellas: dos en el primer tramo y el resto en el segundo. */
+  private placePaws(route: HTMLElement): void {
+    const lines = Array.from(route.querySelectorAll<SVGPathElement>('.route-line'));
+    const paws = Array.from(route.querySelectorAll<HTMLElement>('.route-paws i'));
+    if (lines.length < 2 || !lines[0].getTotalLength) {
+      return;
+    }
+    const first = 2;
+    paws.forEach((paw, i) => {
+      const segment = i < first ? 0 : 1;
+      const index = segment === 0 ? i : i - first;
+      const count = segment === 0 ? first : paws.length - first;
+      const at = (index + 1) / (count + 1);
+      const line = lines[segment];
+      const length = line.getTotalLength();
+      const point = line.getPointAtLength(length * at);
+      const next = line.getPointAtLength(length * at + 4);
+      const angle = Math.atan2(next.y - point.y, next.x - point.x) * 180 / Math.PI + 90;
+      const side = i % 2 ? 18 : -18;
+      paw.dataset['segment'] = String(segment);
+      paw.dataset['at'] = String(at);
+      paw.style.transform = `translate(${point.x}px, ${point.y}px) translate(-50%, -50%) ` +
+        `rotate(${angle}deg) translateX(${side}px)`;
+    });
+  }
+  /** Dibuja el camino según cuánto se ha bajado; con movimiento reducido aparece completo. */
+  private drawRoute(): void {
+    const route = this.host.nativeElement.querySelector<HTMLElement>('.route');
+    if (!route || !this.routeSegments.length) {
+      return;
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reached = window.innerHeight * 0.8 - route.getBoundingClientRect().top;
+    const progress = this.routeSegments.map(({ from, to }) =>
+      reduce ? 1 : Math.min(1, Math.max(0, (reached - from) / (to - from))));
+    route.querySelectorAll<SVGPathElement>('.route-reveal').forEach((path, i) => {
+      path.style.strokeDashoffset = String(1 - progress[i]);
+    });
+    route.querySelectorAll<HTMLElement>('.route-paws i').forEach(paw => {
+      paw.classList.toggle('is-on', progress[Number(paw.dataset['segment'])] >= Number(paw.dataset['at']));
+    });
+  }
+  /** Marca en el menú la sección que se está leyendo. */  private setupActiveSection(): void {
     const links = Array.from(this.host.nativeElement.querySelectorAll<HTMLAnchorElement>('[data-section]'));
     const byId = new Map(links.map(l => [l.dataset['section']!, l]));
     const sections = Array.from(byId.keys())
