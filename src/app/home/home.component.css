@@ -267,16 +267,113 @@
   padding-top: clamp(1rem, 3vw, 2.5rem);
 }
 
-/* Secciones como "hojas" apiladas con esquinas suaves */
-.round-top {
-  margin-top: -2.5rem;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+/* ==========================================================================
+   Transiciones con ondas (en lugar de cortes rectos entre secciones)
+   - .wave-top    : onda en el borde superior, pintada con el color de la sección anterior
+   - .wave-bottom : onda en el borde inferior, pintada con el color de la sección siguiente
+   ========================================================================== */
+.wave-top,
+.wave-bottom {
+  position: relative;
+}
+
+.wave-top::before,
+.wave-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--wave-h, clamp(40px, 6vw, 84px));
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.wave-top::before {
+  top: -1px;
+  background: var(--wave-top-color, #fff);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V55C1000 10 800 95 600 52C400 10 200 95 0 45Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V55C1000 10 800 95 600 52C400 10 200 95 0 45Z'/%3E%3C/svg%3E");
+}
+
+.wave-bottom::after {
+  bottom: -1px;
+  background: var(--wave-bottom-color, #fff);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50C200 5 400 90 600 48C800 5 1000 90 1200 45V100H0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50C200 5 400 90 600 48C800 5 1000 90 1200 45V100H0Z'/%3E%3C/svg%3E");
+}
+
+#tecuidamos {
+  --wave-top-color: #fff;
+}
+
+#mision {
+  --wave-top-color: var(--c-pink);
+  --wave-bottom-color: var(--c-mint);
+  background-position: center bottom;
+  margin-top: -2px;
+  padding-top: clamp(9.5rem, 22vw, 13rem) !important;
+  padding-bottom: clamp(5rem, 8vw, 7rem) !important;
+}
+
+/* En pantallas angostas la foto se ajusta por alto: se recorta la franja superior
+   donde la imagen original trae pintado su propio círculo */
+@media (max-width: 767.98px) {
+  #mision {
+    background-size: auto 122%;
+    background-position: 60% bottom;
+  }
+}
+
+/* El rosa de "Te cuidamos" baja sobre la foto y cubre el círculo que trae la imagen */
+#mision::before {
+  height: clamp(8.5rem, 24%, 13rem);
+  -webkit-mask-size: 100% 100%;
+}
+
+#opinion {
+  --wave-bottom-color: var(--c-yellow);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+/* Pestaña "Nuestra Misión": mismo gesto que "La historia" y "Cuidamos de ti" */
+.mission-tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: clamp(190px, 26vw, 300px);
+  padding: 0.9rem 1rem 1.9rem;
+  background: var(--c-mint);
+  border-radius: 0 0 999px 999px;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.mission-copy {
+  width: 100%;
+  margin: 0;
   position: relative;
   z-index: 1;
 }
 
-.round-top-soft {
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+.mission-copy > .col-md-6 {
+  padding-inline: clamp(1rem, 6vw, 4.5rem);
+}
+
+/* Opinión: la foto es una tarjeta, no un bloque pegado al borde */
+.beta-photo {
+  padding: 2.5rem 0 2.5rem 2.5rem;
+}
+
+.beta-photo img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
 }
 
 /* Historia: cita destacada */
