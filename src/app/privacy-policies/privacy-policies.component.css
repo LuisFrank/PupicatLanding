@@ -1,7 +1,7 @@
 /* Privacy Policies - Optimized styles */
 
 .privacy-policies-page {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f1fbfa 100%);
   min-height: 100vh;
   font-family: 'Poppins Regular', sans-serif;
 }
@@ -9,7 +9,6 @@
 /* Typography */
 .display-4 {
   color: #04333D !important;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
   font-family: "Dunkin Sans", sans-serif !important;
 }
 
@@ -24,17 +23,17 @@ h1, h2, h3, h4, h5, h6 {
 /* Cards and components */
 .card {
   transition: all 0.3s ease;
-  border-radius: 15px;
+  border-radius: var(--radius-md);
 }
 
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
 }
 
 /* Accordion */
 .accordion-button {
-  border-radius: 15px !important;
+  border-radius: var(--radius-md) !important;
   font-weight: 600;
   transition: all 0.3s ease;
   font-family: 'Poppins SemiBold', sans-serif !important;
@@ -51,7 +50,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .accordion-item {
-  border-radius: 15px !important;
+  border-radius: var(--radius-md) !important;
   overflow: hidden;
   animation: fadeInUp 0.6s ease forwards;
 }
