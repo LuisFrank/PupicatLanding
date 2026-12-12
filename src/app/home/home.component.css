@@ -205,6 +205,145 @@
       }
     }
 
+/* ==========================================================================
+   Rediseño: ritmo, cabecera, tarjetas y transiciones (conserva paleta y marca)
+   ========================================================================== */
+
+/* Cabecera fija y compacta al hacer scroll */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.3s var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 6px 20px rgba(5, 51, 60, 0.08);
+}
+
+.site-logo {
+  max-width: 60%;
+  transition: max-width 0.3s var(--ease-out);
+}
+
+.site-header.is-scrolled .site-logo {
+  max-width: 34%;
+}
+
+.site-header .nav-link {
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease, margin 0.3s var(--ease-out);
+}
+
+.site-header.is-scrolled .nav-link.mt-5 {
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.5rem;
+}
+
+.site-header .nav-link.active {
+  background-color: var(--c-ink) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 767.98px) {
+  .site-header.is-scrolled .site-logo-item {
+    display: none;
+  }
+}
+
+/* Ritmo vertical: altura según el contenido, no pantalla completa */
+.section-flow {
+  padding-block: var(--space-section);
+}
+
+.sec-screen {
+  min-height: min(86vh, 720px);
+}
+
+.story-body {
+  padding-top: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Secciones como "hojas" apiladas con esquinas suaves */
+.round-top {
+  margin-top: -2.5rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  position: relative;
+  z-index: 1;
+}
+
+.round-top-soft {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* Historia: cita destacada */
+.pull-quote {
+  border-left: 4px solid var(--c-yellow);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  margin: 1.75rem 0 0;
+  text-align: left;
+  font-size: var(--fs-lead);
+  max-width: 34ch;
+}
+
+/* Te cuidamos: tarjetas */
+.care-card {
+  height: 100%;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.care-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.care-card img {
+  height: 96px;
+  width: auto;
+  max-width: 100%;
+  margin-bottom: 1rem;
+}
+
+.care-card p {
+  margin: 0;
+  text-align: center !important;
+}
+
+.cta-quote p {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+/* Tipografía fluida */
+.featurette-heading {
+  font-size: var(--fs-display) !important;
+  line-height: 1.1;
+}
+
+.font-title-small,
+.bg-color-beta h1 {
+  font-size: var(--fs-title);
+}
+
+/* Botones: elevación suave al interactuar */
+.rounded-pill,
+.store-buttons .btn {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s ease;
+}
+
+.rounded-pill:hover,
+.store-buttons .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(5, 51, 60, 0.18);
+}
+
 
 
   

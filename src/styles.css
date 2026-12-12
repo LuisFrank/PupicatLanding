@@ -67,3 +67,113 @@ src: url('assets/fonts/Poppins-Bold.woff') format('woff');
 .carousel-control-next-icon {
 background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 8 8'%3E%3Cpath d='M2.75 0l-1.5 1.5 2.5 2.5-2.5 2.5 1.5 1.5 4-4-4-4z'/%3E%3C/svg%3E") !important;
 }
+
+/* ==========================================================================
+   Design tokens (rediseño) — conservan la paleta y tipografías de la marca
+   ========================================================================== */
+:root {
+    --c-ink: #05333c;
+    --c-pink: #ffaac2;
+    --c-yellow: #ffb401;
+    --c-mint: #6de2d8;
+    --c-surface: #ffffff;
+
+    --space-section: clamp(3.5rem, 7vw, 6.5rem);
+    --space-gutter: clamp(1.25rem, 4vw, 3rem);
+
+    --radius-md: 16px;
+    --radius-lg: 28px;
+    --shadow-soft: 0 10px 30px rgba(5, 51, 60, 0.10);
+    --shadow-lift: 0 16px 40px rgba(5, 51, 60, 0.16);
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    --fs-display: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+    --fs-title: clamp(1.75rem, 1.1rem + 2vw, 2.75rem);
+    --fs-lead: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+[id] {
+    scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--c-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Lectura cómoda: sin justificado y con ancho de línea acotado */
+.text-justify-custom {
+    text-align: left !important;
+}
+
+.prose {
+    max-width: 62ch;
+}
+
+/* Aparición suave al hacer scroll (solo se oculta si hay JS: ver HomeComponent) */
+.reveal-init {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-init.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Barra superior de las páginas legales (logo + volver al inicio) */
+.legal-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem var(--space-gutter);
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgba(5, 51, 60, 0.08);
+}
+
+.legal-bar__brand img {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+.legal-bar__back {
+    font-family: 'Poppins SemiBold', sans-serif;
+    font-size: 0.95rem;
+    color: var(--c-ink);
+    text-decoration: none;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: var(--c-mint);
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.legal-bar__back:hover {
+    color: var(--c-ink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(5, 51, 60, 0.18);
+}

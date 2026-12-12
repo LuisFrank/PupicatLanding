@@ -1,17 +1,17 @@
 <main class="container  shadow-lg gx-0">
-    <header class="d-flex justify-content-center ">
+    <header class="d-flex justify-content-center site-header">
       <ul class="nav nav-pills col-12 justify-content-center ">
-        <li class="nav-item order-1 order-md-1"><a href="#historia" class="nav-link font-title text-color-title fs-5  mt-5">Historia</a></li>
-        <li class="nav-item order-2 order-md-2"><a href="#tecuidamos" class="nav-link    font-title text-color-title fs-5 mt-5">Te cuidamos</a></li>
-        <li class="nav-item order-0 order-md-3 text-center">
-          <img class="img-fluid  " src="assets/images/pupicat_logo_1.png" style="max-width:60%!important">
+        <li class="nav-item order-1 order-md-1"><a href="#historia" data-section="historia" class="nav-link font-title text-color-title fs-5  mt-5">Historia</a></li>
+        <li class="nav-item order-2 order-md-2"><a href="#tecuidamos" data-section="tecuidamos" class="nav-link    font-title text-color-title fs-5 mt-5">Te cuidamos</a></li>
+        <li class="nav-item order-0 order-md-3 text-center site-logo-item">
+          <img class="img-fluid site-logo" src="assets/images/pupicat_logo_1.png" alt="Pupicat">
           <!-- <a href="#" class="nav-link font-title fs-1 text-color-title title-size split-word-container pt-1"> 
             <span>pupi</span>
             <span class="second-part">cat</span>      
           </a> -->
         </li>
-        <li class="nav-item order-3 order-md-4"><a href="#mision" class="nav-link    font-title text-color-title fs-5 mt-5">Misión</a></li>
-        <li class="nav-item order-4 order-md-5"><a href="#rescatlover" class="nav-link font-title  text-color-title fs-5 mt-5" >RescatLovers</a></li>
+        <li class="nav-item order-3 order-md-4"><a href="#mision" data-section="mision" class="nav-link    font-title text-color-title fs-5 mt-5">Misión</a></li>
+        <li class="nav-item order-4 order-md-5"><a href="#rescatlover" data-section="rescatlover" class="nav-link font-title  text-color-title fs-5 mt-5" >RescatLovers</a></li>
       </ul>
     </header>
     <div class="d-flex align-items-center min-vh-100">
@@ -84,24 +84,24 @@
      
     </div>
   
-    <div id="historia" class="content min-vh-100 ">
-      
-      <div class="row text-center justify-content-center ">
+    <div id="historia" class="content section-flow">
+
+      <div class="row text-center justify-content-center " data-reveal>
         <img class="img-fluid custom-img-small text-center" src="assets/images/la_historia_1.png">
       </div>
-     
-      <div class="d-flex align-items-center min-vh-100 ">
+
+      <div class="d-flex align-items-center story-body">
         <div class="container">
-      <div class="row">
-        <div class="col-md-5  text-center">
+      <div class="row align-items-center">
+        <div class="col-md-5  text-center" data-reveal>
           <img class="img-fluid p-4" src="assets/images/nahomy_5.png">
         </div>
-        <div class="col-md-7 p-5">  
-          <p class="text-justify-custom fw-semibold  text-color-title font-text-general"> Un día antes de navidad del 2022, perdí a Mini, mi gatita. La angustia y la desesperación se apoderaron de mi y ni siquiera podía comer, menos dormir.
+        <div class="col-md-7 px-4 px-md-5 py-4" data-reveal style="--reveal-delay: 120ms">
+          <p class="prose text-justify-custom fw-semibold  text-color-title font-text-general"> Un día antes de navidad del 2022, perdí a Mini, mi gatita. La angustia y la desesperación se apoderaron de mi y ni siquiera podía comer, menos dormir.
             Hice todo lo que vienen haciendo todos cuando se pierde su mascota (anuncios, salir a buscarlos, pegar carteles por donde se perdió en todos los postes de la calle, entrar a redes sociales 
             o grupos de facebook, etc), pero nada funcionaba, yo no dejaba de salir todo el día a buscarla, hasta que la encontré. Apareció despues de navidad y mi familia pudo volver a sonreir, pero por desgracia no siempre es así.</p>
-          <p class="text-justify-custom fw-semibold text-color-title font-text-general"> Aquello me impulsó a crear lo que hoy es Pupicat, con la esperanza de que nadie más tenga que pasar por la tristeza que yo pasé o por lo menos pueda encontrar en el más corto tiempo a su mascota.</p>
-          <p class="lead text-center fw-bold p-1 font-text-general-bold text-color-title ">"Todavía hay un rayito de luz en el camino, no están solos, PUPICAT los acompaña".</p>
+          <p class="prose text-justify-custom fw-semibold text-color-title font-text-general"> Aquello me impulsó a crear lo que hoy es Pupicat, con la esperanza de que nadie más tenga que pasar por la tristeza que yo pasé o por lo menos pueda encontrar en el más corto tiempo a su mascota.</p>
+          <p class="lead fw-bold font-text-general-bold text-color-title pull-quote">"Todavía hay un rayito de luz en el camino, no están solos, PUPICAT los acompaña".</p>
        
         </div>
         
@@ -134,35 +134,38 @@
     </div>
 
   
-    <div class="bg-color-cuidamos min-vh-100 d-flex flex-column">
+    <div id="tecuidamos" class="bg-color-cuidamos round-top-soft section-flow d-flex flex-column">
        <!-- Esta fila permanece arriba -->
-      <div class="row justify-content-center pb-5">
+      <div class="row justify-content-center pb-5" data-reveal>
         <img class="img-fluid custom-img-small" src="assets/images/cuidamos_de_ti_1.png">
       </div>
       <div class="d-flex flex-grow-1 align-items-center justify-content-center">
         <div class="container">
-          <div class="row text-center ms-5 me-5 mb-5">
-            <div class="col-lg-4 text-center">
-              <img src="assets/images/cat_dog_2.png">
-            
+          <div class="row text-center g-4 mx-md-4 mb-5 care-grid">
+            <div class="col-lg-4 text-center" data-reveal>
+             <div class="care-card">
+              <img src="assets/images/cat_dog_2.png" alt="">
+
               <h3 class="text-color-title font-text-general-bold">Coaching</h3>
-              <p class="fw-semibold font-text-general text-justify-custom ps-5 pe-5">Seguimiento por parte de nuestra coach en sesiones grupales.</p>
-      
+              <p class="fw-semibold font-text-general text-justify-custom">Seguimiento por parte de nuestra coach en sesiones grupales.</p>
+             </div>
             </div><!-- /.col-lg-4 -->
-            <div class="col-lg-4">
-              <img src="assets/images/casa_3.png">
+            <div class="col-lg-4" data-reveal style="--reveal-delay: 120ms">
+             <div class="care-card">
+              <img src="assets/images/casa_3.png" alt="">
               <h3 class="text-color-title font-text-general-bold">Creamos comunidad</h3>
-              <p class="fw-semibold font-text-general ps-5 pe-5">Cuéntanos tu historia. Queremos escucharte.</p>
-      
+              <p class="fw-semibold font-text-general">Cuéntanos tu historia. Queremos escucharte.</p>
+             </div>
             </div><!-- /.col-lg-4 -->
-            <div class="col-lg-4 ">
-              <img src="assets/images/corazon_3.png">
+            <div class="col-lg-4 " data-reveal style="--reveal-delay: 240ms">
+             <div class="care-card">
+              <img src="assets/images/corazon_3.png" alt="">
               <h3 class="text-color-title font-text-general-bold">No estás solo</h3>
-              <p class="fw-semibold text-color-title font-text-general text-justify-custom ps-5 pe-5">Encontrarás a más personas como tú que han perdido a sus mascotas.</p>
-      
+              <p class="fw-semibold text-color-title font-text-general text-justify-custom">Encontrarás a más personas como tú que han perdido a sus mascotas.</p>
+             </div>
             </div><!-- /.col-lg-4 -->
           </div>
-          <div class="row text-center mt-4 ms-5 me-5">
+          <div class="row text-center mt-4 mx-md-5 cta-quote" data-reveal>
             <p class="fw-semibold text-color-title fs-5 font-text-general-bold">"Ingresando a nuestra app, podrás ser parte de la red de búsqueda de mascotas más grande del país. Súmate al nuestra comunidad y se parte del cambio."</p>
           
           </div>
@@ -180,8 +183,8 @@
         </div>  
       </div>
     </div>
-    <div id="mision" class=" min-vh-100 position-relative overflow-hidden p-4 p-md-5 text-center bg-body-tertiary image_comprometidos d-flex align-items-center justify-content-center">
-      <div class="row text-start pt-5">
+    <div id="mision" class=" sec-screen position-relative overflow-hidden p-4 p-md-5 text-center bg-body-tertiary image_comprometidos d-flex align-items-center justify-content-center">
+      <div class="row text-start pt-5" data-reveal>
         <div class="col-md-6 p-lg-6 ">
           <h1 class="pt-5 text-white font-title font-title-small">Comprometidos a que regresen a casa</h1>
           <h5 class="fw-normal mb-3 text-light font-text-general font-h5-small">Entendemos que detrás de cada búsqueda hay corazón roto.</h5>
@@ -194,15 +197,15 @@
       </div>
     </div> 
 
-    <div class="min-vh-100  position-relative overflow-hidden text-center bg-color-beta d-flex ">
-      <div class="row justify-content-between align-items-center">
+    <div class="sec-screen round-top position-relative overflow-hidden text-center bg-color-beta d-flex ">
+      <div class="row justify-content-between align-items-center w-100 mx-0">
         <!-- Columna de la imagen -->
         <div class="h-100 col-md-5 col-lg-5 image-small-hide">
           <img class="img-fluid h-100 w-100" src="assets/images/somos_beta_vertical.jpg" style="object-fit: cover;">
         </div>
         
         <!-- Columna del texto -->
-        <div class="col-md-7 p-lg-7 ps-5 pe-5 col-sm-12">
+        <div class="col-md-7 p-lg-7 ps-5 pe-5 col-sm-12" data-reveal>
           <h1 class="text-white font-title text-color-title">Tu opinión cuenta</h1>
           <br>
           <h4 class="fw-semibold fs-4 mb-3 text-light text-color-title text-center font-text-general">Queremos ser lo mejor para ti y para tu mascota</h4>
@@ -220,10 +223,10 @@
         </div>
       </div>
     </div>
-    <div id="rescatlover" class="min-vh-100 position-relative overflow-hidden p-4 p-md-5 text-center bg-color-equipo d-flex align-items-center justify-content-center">
+    <div id="rescatlover" class="section-flow round-top position-relative overflow-hidden p-4 p-md-5 text-center bg-color-equipo d-flex align-items-center justify-content-center">
       <div class="row mb-4">
-       
-        <div class="col-md-6 p-lg-6 text-start justify-text-sm">
+
+        <div class="col-md-6 p-lg-6 text-start justify-text-sm" data-reveal>
           <img class="img-fluid custom-img-logo-small custom-img-logo-small-device mb-5" src="assets/images/pupicat_logo_4.png">
           <h3 class="mb-3 text-color-title font-text-general-semibold">¡Súmate al equipo de RescatLover! <a type="button" id="BtnSolicitdAyuda" href="https://chat.whatsapp.com/KLQUaH3uzN33OzUNuJ1oXb" target="_blank" class="btn btn-success  font-text-general btn-lg button-color-descarga text-color-title fw-bold rounded-pill"><strong class="font-text-general-bold">Aquí</strong></a></h3> 
           <p class="fs-4 mb-3 text-color-title font-text-general">Ayúdanos a encontrar mascotas perdidas y obtén recompensas como <strong class="font-text-general-bold">Rescatlover</strong>, cada apoyo cuenta.</p>
