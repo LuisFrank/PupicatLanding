@@ -50,17 +50,75 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.sectionObserver?.disconnect();
   }
 
-  /** Compacta la cabecera al bajar. */
+  private get header(): HTMLElement | null {
+    return this.host.nativeElement.querySelector<HTMLElement>('.site-header');
+  }
+
+  /**
+   * Arriba: cabecera normal. Al bajar: el menú pasa a ser una píldora flotante.
+   * Se congela la altura de la cabecera para que el contenido no salte al cambiar.
+   */
   @HostListener('window:scroll')
   onScroll(): void {
     if (!this.isBrowser) {
       return;
     }
-    const header = this.host.nativeElement.querySelector('.site-header');
-    header?.classList.toggle('is-scrolled', window.scrollY > 40);
-    if (window.scrollY < 200) {
+    const header = this.header;
+    if (!header) {
+      return;
+    }
+    const y = window.scrollY;
+    const floating = header.classList.contains('is-scrolled');
+    if (!floating && y > 140) {
+      header.style.height = header.offsetHeight + 'px';
+      header.classList.add('is-scrolled');
+    } else if (floating && y < 90) {
+      this.closeMenu();
+      header.classList.remove('is-scrolled');
+      header.style.height = '';
+    }
+    if (y < 200) {
       this.host.nativeElement.querySelectorAll('[data-section].active')
         .forEach(l => l.classList.remove('active'));
+    }
+  }
+
+  /** Si cambia el tamaño de la ventana, vuelve a medir la altura reservada de la cabecera. */
+  @HostListener('window:resize')
+  onResizeHeader(): void {
+    const header = this.header;
+    if (!this.isBrowser || !header || !header.classList.contains('is-scrolled')) {
+      return;
+    }
+    header.classList.remove('is-scrolled');
+    header.style.height = '';
+    const height = header.offsetHeight;
+    header.style.height = height + 'px';
+    header.classList.add('is-scrolled');
+  }
+
+  /** Menú desplegable de la píldora en móvil. */
+  toggleMenu(): void {
+    const header = this.header;
+    if (!header) {
+      return;
+    }
+    const open = header.classList.toggle('menu-open');
+    header.querySelector('.nav-toggle-btn')?.setAttribute('aria-expanded', String(open));
+  }
+
+  private closeMenu(): void {
+    const header = this.header;
+    header?.classList.remove('menu-open');
+    header?.querySelector('.nav-toggle-btn')?.setAttribute('aria-expanded', 'false');
+  }
+
+  /** Al elegir un enlace del menú, se cierra el desplegable. */
+  @HostListener('click', ['$event'])
+  onHostClick(event: Event): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('.site-header a')) {
+      this.closeMenu();
     }
   }
 

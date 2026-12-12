@@ -1,10 +1,11 @@
 <main class="container  shadow-lg gx-0">
     <header class="d-flex justify-content-center site-header">
-      <ul class="nav nav-pills col-12 justify-content-center ">
+      <ul id="siteMenu" class="nav nav-pills col-12 justify-content-center ">
         <li class="nav-item order-1 order-md-1"><a href="#historia" data-section="historia" class="nav-link font-title text-color-title fs-5  mt-5">Historia</a></li>
         <li class="nav-item order-2 order-md-2"><a href="#tecuidamos" data-section="tecuidamos" class="nav-link    font-title text-color-title fs-5 mt-5">Te cuidamos</a></li>
         <li class="nav-item order-0 order-md-3 text-center site-logo-item">
           <img class="img-fluid site-logo" src="assets/images/pupicat_logo_1.png" alt="Pupicat">
+          <img class="site-logo-mini" src="assets/images/pupicat_logo_3.png" alt="Pupicat">
           <!-- <a href="#" class="nav-link font-title fs-1 text-color-title title-size split-word-container pt-1"> 
             <span>pupi</span>
             <span class="second-part">cat</span>      
@@ -12,6 +13,9 @@
         </li>
         <li class="nav-item order-3 order-md-4"><a href="#mision" data-section="mision" class="nav-link    font-title text-color-title fs-5 mt-5">Misión</a></li>
         <li class="nav-item order-4 order-md-5"><a href="#rescatlover" data-section="rescatlover" class="nav-link font-title  text-color-title fs-5 mt-5" >RescatLovers</a></li>
+        <!-- Solo visibles cuando el menú es la píldora flotante -->
+        <li class="nav-item nav-cta order-5 order-md-6"><a href="#descargar" class="nav-link font-text-general-semibold">Descargar</a></li>
+        <li class="nav-item nav-toggle order-0"><button type="button" class="nav-toggle-btn font-text-general-semibold" aria-controls="siteMenu" aria-expanded="false" (click)="toggleMenu()">Menú</button></li>
       </ul>
     </header>
     <div class="hero d-flex align-items-center">
@@ -166,7 +170,7 @@
             <p class="fw-semibold text-color-title fs-5 font-text-general-bold">"Ingresando a nuestra app, podrás ser parte de la red de búsqueda de mascotas más grande del país. Súmate al nuestra comunidad y se parte del cambio."</p>
           
           </div>
-          <div class="row text-center mt-3 mb-2">
+          <div id="descargar" class="row text-center mt-3 mb-2">
             <div class="col d-flex justify-content-center align-items-center flex-wrap store-buttons">
             <a href="https://play.google.com/store/apps/details?id=pupicat.starter.starter&pcampaignid=web_share" target="_blank" class="btn">
               <img class="img-fluid rounded" src="assets/images/google_play_2.png" alt="Descargar en Google Play">

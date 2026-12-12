@@ -209,43 +209,22 @@
    Rediseño: ritmo, cabecera, tarjetas y transiciones (conserva paleta y marca)
    ========================================================================== */
 
-/* Cabecera fija y compacta al hacer scroll */
+/* Cabecera: arriba se ve como siempre. Al bajar, el menú pasa a ser una píldora flotante.
+   El componente fija la altura de la cabecera para que el contenido no salte al cambiar. */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 60;
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
-  backdrop-filter: saturate(160%) blur(12px);
-  transition: box-shadow 0.3s var(--ease-out), background-color 0.3s ease;
-}
-
-.site-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 24px rgba(5, 51, 60, 0.10);
 }
 
 /* La imagen del logo trae esquinas blancas: "multiply" las funde con cualquier fondo */
 .site-logo {
   max-width: 60%;
   mix-blend-mode: multiply;
-  transition: max-width 0.3s var(--ease-out);
-}
-
-.site-header.is-scrolled .site-logo {
-  max-width: 26%;
 }
 
 .site-header .nav-link {
   border-radius: 999px;
-  transition: background-color 0.2s ease, color 0.2s ease, margin 0.3s var(--ease-out), font-size 0.3s var(--ease-out);
-}
-
-.site-header.is-scrolled .nav-link.mt-5 {
-  margin-top: 0.6rem !important;
-  margin-bottom: 0.4rem;
-  font-size: 1.05rem !important;
-  padding: 0.35rem 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .site-header .nav-link.active {
@@ -253,9 +232,127 @@
   color: #fff !important;
 }
 
-@media (max-width: 991.98px) {
-  .site-header.is-scrolled .site-logo-item {
+/* Elementos que solo existen en la píldora */
+.site-logo-mini,
+.nav-cta,
+.nav-toggle {
+  display: none;
+}
+
+.site-header.is-scrolled > ul {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.35rem;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid rgba(5, 51, 60, 0.08);
+  border-radius: 999px;
+  box-shadow: var(--shadow-lift);
+  z-index: 60;
+  animation: pill-in 0.35s var(--ease-out);
+}
+
+@keyframes pill-in {
+  from { opacity: 0; transform: translate(-50%, -14px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.site-header.is-scrolled .site-logo {
+  display: none;
+}
+
+.site-header.is-scrolled .site-logo-item {
+  padding: 0 0.35rem;
+}
+
+.site-header.is-scrolled .site-logo-mini {
+  display: block;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  /* El logo trae mucho margen amarillo: se recorta para que el texto llene el círculo */
+  object-view-box: inset(17%);
+}
+
+.site-header.is-scrolled .nav-link.mt-5 {
+  margin: 0 !important;
+  padding: 0.5rem 0.95rem;
+  font-size: 1rem !important;
+}
+
+.site-header.is-scrolled .nav-cta {
+  display: block;
+  margin-left: 0.25rem;
+}
+
+.site-header.is-scrolled .nav-cta .nav-link {
+  background: var(--c-yellow);
+  color: var(--c-ink) !important;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.95rem;
+}
+
+.site-header.is-scrolled .nav-cta .nav-link:hover {
+  background: var(--c-ink) !important;
+  color: #fff !important;
+}
+
+.nav-toggle-btn {
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: #fff;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+/* Móvil: la píldora se vuelve una barra compacta con menú desplegable */
+@media (max-width: 767.98px) {
+  .site-header.is-scrolled > ul {
+    left: 0.75rem;
+    right: 0.75rem;
+    transform: none;
+    width: auto;
+    max-width: none;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-radius: 28px;
+    animation-name: pill-in-mobile;
+  }
+
+  @keyframes pill-in-mobile {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .site-header.is-scrolled .nav-toggle {
+    display: block;
+    margin-left: auto;
+    margin-right: 0.25rem;
+  }
+
+  .site-header.is-scrolled .nav-item:not(.site-logo-item):not(.nav-toggle) {
     display: none;
+  }
+
+  .site-header.is-scrolled.menu-open .nav-item:not(.site-logo-item):not(.nav-toggle) {
+    display: block;
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .site-header.is-scrolled.menu-open .nav-cta {
+    margin: 0.25rem 0 0.25rem;
   }
 }
 
