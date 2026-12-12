@@ -37,6 +37,15 @@
   .bg-color-beta{
     background-color: #6de2d8;
   }
+
+  .store-buttons {
+    gap: 0.25rem;
+  }
+
+  .img-appstore {
+    height: 4rem;
+    width: auto;
+  }
   .bg-color-equipo{
     background-color: #ffb401;
   }
