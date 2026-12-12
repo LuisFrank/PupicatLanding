@@ -248,7 +248,7 @@
   color: #fff !important;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
   .site-header.is-scrolled .site-logo-item {
     display: none;
   }
@@ -321,7 +321,7 @@
 
 /* En pantallas angostas la foto se ajusta por alto: se recorta la franja superior
    donde la imagen original trae pintado su propio círculo */
-@media (max-width: 767.98px) {
+@media (max-width: 1199.98px) {
   #mision {
     background-size: auto 122%;
     background-position: 60% bottom;
@@ -329,9 +329,13 @@
 }
 
 /* El rosa de "Te cuidamos" baja sobre la foto y cubre el círculo que trae la imagen */
+#mision {
+  --mw: clamp(8.5rem, 18vw, 11rem);
+}
+
 #mision::before {
-  height: clamp(8.5rem, 24%, 13rem);
-  -webkit-mask-size: 100% 100%;
+  top: -8px;
+  height: calc(var(--mw) + 8px);
 }
 
 #opinion {
@@ -339,20 +343,22 @@
   padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
 }
 
-/* Pestaña "Nuestra Misión": mismo gesto que "La historia" y "Cuidamos de ti" */
+/* Insignia "Nuestra Misión": montada justo sobre la línea de la onda, mitad rosa y mitad foto,
+   con un aro rosa que la "recorta" de la foto */
 .mission-tab {
   position: absolute;
-  top: 0;
+  top: calc(var(--mw) * 0.5);
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   z-index: 2;
-  width: clamp(190px, 26vw, 300px);
-  padding: 0.9rem 1rem 1.9rem;
+  padding: 0.85rem clamp(1.8rem, 5vw, 3rem);
   background: var(--c-mint);
-  border-radius: 0 0 999px 999px;
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+  border-radius: 999px;
+  box-shadow: 0 0 0 0.6rem var(--c-pink);
+  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.8rem);
   line-height: 1.15;
   text-align: center;
+  white-space: nowrap;
 }
 
 .mission-copy {
@@ -364,6 +370,41 @@
 
 .mission-copy > .col-md-6 {
   padding-inline: clamp(1rem, 6vw, 4.5rem);
+}
+
+/* Carrusel de banners: sección propia, como tarjeta con aire alrededor */
+#carouselExample {
+  padding: clamp(1.5rem, 4vw, 3rem) var(--space-gutter) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+#carouselExample .carousel-inner {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+#carouselExample .carousel-control-prev,
+#carouselExample .carousel-control-next {
+  width: auto;
+  padding: 0 calc(var(--space-gutter) + 0.5rem);
+  opacity: 1;
+}
+
+#carouselExample .carousel-control-prev-icon,
+#carouselExample .carousel-control-next-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  background-size: 40% 40%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s var(--ease-out);
+}
+
+#carouselExample .carousel-control-prev:hover .carousel-control-prev-icon,
+#carouselExample .carousel-control-next:hover .carousel-control-next-icon {
+  transform: scale(1.1);
 }
 
 /* Opinión: la foto es una tarjeta, no un bloque pegado al borde */
